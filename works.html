@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Works | Oscar Cheung Tsun Chit 張浚哲</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lusitana:wght@400;700&family=Noto+Serif+JP:wght@400;500&family=Noto+Serif+TC:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-sub">
+
+  <button class="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu-overlay">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="menu-overlay" id="menu-overlay" aria-hidden="true">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="biography.html">Biography</a></li>
+      <li><a href="works.html">Works</a></li>
+      <li><a href="mailto:ewrcheung@gmail.com">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="site-header" id="top">
+    <a href="index.html" class="site-header__home">
+      <span class="site-header__logo"><!-- LOGO — this place is using SVG. Paste your <svg> here --></span>
+      Oscar Cheung <span lang="zh-Hant">張浚哲</span>
+    </a>
+  </header>
+
+  <main class="page">
+    <h1 class="section-title">Works</h1>
+    <p class="page__lead">Branding, posters, typography, illustration and editorial work.</p>
+
+    <!-- One <li> per work. To add a work: copy a <li>, then copy works/work-01.html to a new file. -->
+    <ul class="works-grid">
+      <li>
+        <a href="works/work-01.html">
+          <div class="img-frame"><img src="images/works/work-01.jpg" alt="Work 01"></div>
+          <h3>Work Title 01</h3><p>Year · Category</p>
+        </a>
+      </li>
+      <li>
+        <a href="works/work-02.html">
+          <div class="img-frame"><img src="images/works/work-02.jpg" alt="Work 02"></div>
+          <h3>Work Title 02</h3><p>Year · Category</p>
+        </a>
+      </li>
+      <li>
+        <a href="works/work-03.html">
+          <div class="img-frame"><img src="images/works/work-03.jpg" alt="Work 03"></div>
+          <h3>Work Title 03</h3><p>Year · Category</p>
+        </a>
+      </li>
+      <li>
+        <a href="works/work-04.html">
+          <div class="img-frame"><img src="images/works/work-04.jpg" alt="Work 04"></div>
+          <h3>Work Title 04</h3><p>Year · Category</p>
+        </a>
+      </li>
+      <li>
+        <a href="works/work-05.html">
+          <div class="img-frame"><img src="images/works/work-05.jpg" alt="Work 05"></div>
+          <h3>Work Title 05</h3><p>Year · Category</p>
+        </a>
+      </li>
+    </ul>
+  </main>
+
+  <footer class="site-footer">
+    <nav class="site-footer__nav" aria-label="Footer">
+      <a href="biography.html">Biography</a>
+      <a href="works.html">Works</a>
+      <a href="mailto:ewrcheung@gmail.com">Contact</a>
+      <!-- INSTAGRAM: replace href with your profile URL -->
+      <a href="#" class="site-footer__ig" aria-label="Instagram" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>
+          <circle cx="12" cy="12" r="4.3"/>
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/>
+        </svg>
+      </a>
+    </nav>
+    <a href="#top" class="site-footer__top" data-back-to-top>Back to top</a>
+    <p class="site-footer__copy">&copy; <span data-year>2026</span> CTCEWR</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
