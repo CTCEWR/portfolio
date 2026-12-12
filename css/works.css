@@ -1,0 +1,183 @@
+/* ==========================================================================
+   WORKS PAGE — horizontal gallery with category / year filters
+   Sizes use vh so the strip scales with the window height, like the design.
+   ========================================================================== */
+
+.page-works {
+  --side-w: clamp(170px, 58vh, 320px);   /* width of the left sidebar      */
+  --gap: 5.5vh;                          /* space between works            */
+  --band-top: 20vh;                      /* where the year labels sit      */
+  --band-h: 58vh;                        /* height of the row of images    */
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ---------- Sidebar ---------- */
+.works-side {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 20;
+  width: var(--side-w);
+  background: var(--bg);
+}
+
+
+.works-side__title {
+  position: absolute;
+  top: 20vh;
+  left: 6vh;
+  font-weight: 400;
+  font-size: clamp(22px, 5vh, 52px);
+  letter-spacing: .04em;
+  line-height: 1;
+}
+
+.works-filter {
+  position: absolute;
+  left: 9.4vh;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4vh;
+}
+.works-filter--category { top: 37vh; }
+.works-filter--year     { top: 63vh; left: 9vh; }
+
+.works-filter button {
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-family: var(--font-en);
+  font-size: clamp(12px, 2.3vh, 22px);
+  letter-spacing: .02em;
+  cursor: pointer;
+  opacity: .75;
+  transition: opacity .3s, color .3s;
+}
+.works-filter button:hover { opacity: 1; }
+
+/* active filter */
+.works-filter button[aria-pressed="true"] {
+  opacity: 1;
+  color: var(--orange);
+}
+.works-filter--category button[aria-pressed="true"] {
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+
+/* the small circle in front of each year */
+.works-filter .dot {
+  width: .6em;
+  height: .6em;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transition: background-color .3s;
+}
+.works-filter button[aria-pressed="true"] .dot { background: currentColor; }
+
+.works-reset {
+  margin-top: 1.2vh;
+  font-size: clamp(11px, 1.9vh, 18px) !important;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+.works-reset[disabled] { opacity: .3 !important; cursor: default; }
+
+/* ---------- Horizontal strip ---------- */
+.works-strip {
+  display: flex;
+  gap: var(--gap);
+  height: 100vh;
+  padding: 0 calc(var(--gap) * 2) 0 calc(var(--side-w) + 2vh);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+.works-strip::-webkit-scrollbar { display: none; }
+
+.year-group {
+  flex: none;
+  padding-top: var(--band-top);
+}
+.year-group__label {
+  height: 4vh;
+  font-size: clamp(10px, 1.8vh, 16px);
+  letter-spacing: .04em;
+}
+.year-group__list {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  height: var(--band-h);
+}
+
+.work {
+  flex: none;
+  height: var(--h);
+  background: var(--placeholder);   /* grey box until the photo exists */
+  animation: work-in .6s var(--ease) both;
+}
+.work a {
+  display: block;
+  height: 100%;
+  overflow: hidden;
+}
+.work a:hover img { transform: scale(1.04); }
+.work img {
+  transition: transform .8s var(--ease);
+  height: 100%;
+  width: auto;
+  aspect-ratio: auto var(--ar);     /* real ratio once loaded, --ar before */
+  max-width: none;
+}
+.work:has(img:not(.is-missing)) { background: none; }
+
+/* hidden by the filter — removed from the row so the rest close up */
+.work.is-hidden,
+.year-group.is-hidden { display: none; }
+
+@keyframes work-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.works-empty {
+  align-self: center;
+  opacity: .6;
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 767px) {
+  .page-works {
+    --side-w: 100%;
+    --gap: 16px;
+    height: auto;
+    overflow: auto;
+  }
+
+  .works-side {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 16px 32px;
+    padding: 20px 20px 8px;
+  }
+  .works-side > * { position: static !important; }
+  .works-side__logo { flex: 0 0 64px; width: 64px; }   /* change 64px to resize the logo on phones */
+  .works-side__title { flex-basis: 100%; }
+
+  .works-strip {
+    height: 70vh;
+    padding: 0 20px;
+  }
+  .year-group { padding-top: 6vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work { animation: none; }
+}

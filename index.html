@@ -14,7 +14,9 @@
   <!-- slick.js styles -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
 
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home-anim.css">
   <link rel="stylesheet" href="css/header.css">
   <link rel="stylesheet" href="css/reset.css">
 
@@ -142,19 +144,19 @@
          BIOGRAPHY
          ========================================================= -->
     <section class="bio" id="biography">
-      <figure class="bio__photo img-frame">
+      <figure class="bio__photo img-frame" data-reveal="wipe">
         <img src="images/oscar-2.webp" alt="Oscar Cheung sitting on sheet music, reading a score">
       </figure>
 
       <div class="bio__text">
-        <h2 class="section-title">Profile</h2>
-        <p>
+        <h2 class="section-title" data-reveal style="--d: 1">Profile</h2>
+        <p data-reveal style="--d: 2">
           Graphic designer and sopranista from Hong Kong, now based in Tokyo.<br>
           Connecting different worlds: music and design, tradition and technology, emotion and structure.
           Branding, posters, typography, illustration and editorial work, made to be felt, remembered and
           interpreted in each person's own way.
         </p>
-        <a class="text-link" href="profile.html">More about me...</a>
+        <a class="text-link" href="profile.html" data-reveal style="--d: 3">More about me...</a>
       </div>
     </section>
 
@@ -164,42 +166,40 @@
          Click the centre work → opens that work's page.
          ========================================================= -->
     <section class="works" id="works">
-      <h2 class="works__title" aria-label="Works">WORKS</h2>
+      <h2 class="works__title" aria-label="Works" data-reveal="letters"><span aria-hidden="true" style="--i:0">W</span><span aria-hidden="true" style="--i:1">O</span><span aria-hidden="true" style="--i:2">R</span><span aria-hidden="true" style="--i:3">K</span><span aria-hidden="true" style="--i:4">S</span></h2>
 
-      <div class="works-slider">
+      <div class="works-slider" data-reveal style="--d: 3">
         <div class="works-slide">
-          <a class="work-card" href="works/work-01.html">
-            <div class="work-card__img img-frame"><img src="images/works/work-01.jpg" alt="Work 01"></div>
-            <span class="work-card__label">Work Title 01<small>Year · Category</small></span>
+          <a class="work-card" href="works/work-21.html">
+            <div class="work-card__img img-frame"><img src="images/works/fuei.webp" alt="Work 01"></div>
           </a>
         </div>
         <div class="works-slide">
-          <a class="work-card" href="works/work-02.html">
-            <div class="work-card__img img-frame"><img src="images/works/work-02.jpg" alt="Work 02"></div>
-            <span class="work-card__label">Work Title 02<small>Year · Category</small></span>
+          <a class="work-card" href="works/work-20.html">
+            <div class="work-card__img img-frame"><img src="images/works/ournotesinweb.webp" alt="Work 02"></div>
           </a>
         </div>
         <div class="works-slide">
-          <a class="work-card" href="works/work-03.html">
-            <div class="work-card__img img-frame"><img src="images/works/work-03.jpg" alt="Work 03"></div>
-            <span class="work-card__label">Work Title 03<small>Year · Category</small></span>
+          <a class="work-card" href="works/work-19.html">
+            <div class="work-card__img img-frame"><img src="images/works/365inweb.webp" alt="Work 03"></div>
+            
           </a>
         </div>
         <div class="works-slide">
-          <a class="work-card" href="works/work-04.html">
-            <div class="work-card__img img-frame"><img src="images/works/work-04.jpg" alt="Work 04"></div>
-            <span class="work-card__label">Work Title 04<small>Year · Category</small></span>
+          <a class="work-card" href="works/work-18.html">
+            <div class="work-card__img img-frame"><img src="images/works/hodokeyouinweb.webp" alt="Work 04"></div>
+            
           </a>
         </div>
         <div class="works-slide">
-          <a class="work-card" href="works/work-05.html">
-            <div class="work-card__img img-frame"><img src="images/works/work-05.jpg" alt="Work 05"></div>
-            <span class="work-card__label">Work Title 05<small>Year · Category</small></span>
+          <a class="work-card" href="works/work-17.html">
+            <div class="work-card__img img-frame"><img src="images/works/room.webp" alt="Work 05"></div>
+          
           </a>
         </div>
       </div>
 
-      <a class="text-link works__more" href="works.html">And More</a>
+      <a class="text-link works__more" href="works.html" data-reveal>And More</a>
     </section>
   </main>
 

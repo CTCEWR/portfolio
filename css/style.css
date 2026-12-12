@@ -259,27 +259,41 @@ img.is-missing {
   z-index: 2;
   margin-top: -6.2vw;
 }
+/* Every work has the same HEIGHT and its own natural width,
+   so the space between works is always exactly --works-gap.
+   When the centre work grows, js/main.js pushes its neighbours outward
+   by the same amount, so the gaps stay even while it slides. */
+.works {
+  --works-h: 22vw;        /* height of each work (bigger = larger images) */
+  --works-gap: 3vw;       /* space between two works                      */
+  --works-zoom: 1.42;     /* how much bigger the centre work is           */
+}
 .works-slide {
-  padding: 4.6vw 0 5vw;   /* room for the centre slide to grow + label */
+  padding: 5.8vw calc(var(--works-gap) / 2) 7vw;   /* top/bottom: room for the centre work to grow */
   outline: none;
+  transition: transform .7s var(--ease);
 }
 .work-card {
   position: relative;
   display: block;
-  width: 72%;
-  margin: 0 auto;
-  transform: scale(.82);
   transition: transform .7s var(--ease);
   cursor: pointer;
   outline: none;
 }
-.work-card__img { aspect-ratio: 1 / 1; transition: box-shadow .5s; }
+.work-card__img { height: var(--works-h); }
+.work-card__img img {
+  height: 100%;
+  width: auto;
+  max-width: none;
+  transition: filter .5s;
+}
 
-/* neighbours (visible) */
-.works-slide.slick-active .work-card { transform: scale(1); }
 /* the work "on the wall" in the centre */
-.works-slide.slick-center .work-card { transform: scale(1.42); cursor: zoom-in; }
-.works-slide.slick-center .work-card:hover .work-card__img { box-shadow: 0 1.2vw 2.4vw rgba(0, 0, 0, .18); }
+.works-slide.slick-center .work-card { transform: scale(var(--works-zoom)); cursor: zoom-in; }
+/* shadow follows the image itself, not the empty square around it */
+.works-slide.slick-center .work-card:hover .work-card__img img {
+  filter: drop-shadow(0 1.2vw 1.6vw rgba(0, 0, 0, .18));
+}
 
 /* museum label — only shown under the centre work */
 .work-card__label {
@@ -325,7 +339,7 @@ img.is-missing {
   gap: 2vw;
   padding: 0 4vw;
 }
-.works-slider:not(.slick-initialized) .works-slide { flex: 0 0 26vw; }
+.works-slider:not(.slick-initialized) .works-slide { flex: none; }
 .works-slider:not(.slick-initialized) .work-card { transform: none; }
 
 .works__more { margin: 10vw 0 15vw; }
@@ -389,6 +403,21 @@ img.is-missing {
 }
 
 .site-header__home span[lang] { font-family: var(--font-zh); }
+
+/* Shared top-left logo — same size & place on profile, works and every work page.
+   Change it here and every page follows. */
+.site-logo {
+  position: absolute;
+  top: 2vh;
+  left: 1.5vh;
+  z-index: 30;
+  display: block;
+  width: clamp(60px, 14vh, 140px);
+}
+.site-logo svg { width: 100%; height: auto; display: block; }
+@media (max-width: 767px) {
+  .site-logo { top: 20px; left: 20px; width: 64px; }
+}
 
 .page {
   padding: clamp(110px, 14vw, 200px) 6vw 12vw;
@@ -537,7 +566,8 @@ img.is-missing {
   .bio__text .text-link { margin-top: 24px; }
 
   .works { padding-top: 96px; }
-  .works-slide { padding: 10vw 0 14vw; }
+  .works { --works-h: 46vw; --works-gap: 6vw; --works-zoom: 1.2; }
+  .works-slide { padding: 6vw calc(var(--works-gap) / 2) 10vw; }
   .work-card__label { font-size: 10px; }
 
   .site-footer { padding: 80px 20px 32px; }

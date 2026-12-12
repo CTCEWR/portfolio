@@ -10,6 +10,7 @@ window.addEventListener('load', function () {
 
   setTimeout(() => {
     loader.classList.add('loader-hidden');
+    document.body.classList.add('is-loaded');   // starts the hero intro animation (css/home-anim.css)
     document.body.classList.remove('loading-active');
   }, 3000);
 });
@@ -118,9 +119,50 @@ window.addEventListener('load', function () {
     var $slider = jQuery('.works-slider');
 
     if ($slider.length) {
+      // ---- Even spacing: push neighbours out by exactly what the centre work grows ----
+      var lastCenter = -1;   // position (in the track) of the current centre slide
+
+      var pushNeighbours = function (animate) {
+        var $all = $slider.find('.slick-slide');
+        var $centers = $all.filter('.slick-center');
+        if (!$centers.length) return;
+
+        // When looping round, slick marks both the real slide and its copy as centre:
+        // use the one next to the previous centre (the one actually sliding in).
+        var center = $all.index($centers[0]);
+        $centers.each(function () {
+          var i = $all.index(this);
+          if (lastCenter >= 0 && Math.abs(i - lastCenter) < Math.abs(center - lastCenter)) center = i;
+        });
+        if (!animate) {
+          // after slick's invisible jump from a copy back to the real slide
+          center = $all.index($centers.filter(':not(.slick-cloned)')[0] || $centers[0]);
+        }
+        lastCenter = center;
+
+        var zoom = parseFloat(getComputedStyle($slider[0]).getPropertyValue('--works-zoom')) || 1;
+        var card = $all.eq(center).find('.work-card')[0];
+        var push = card ? (zoom - 1) / 2 * card.offsetWidth : 0;
+
+        $all.each(function (i) {
+          if (!animate) this.style.transition = 'none';
+          this.style.transform = i < center ? 'translateX(' + -push + 'px)'
+                               : i > center ? 'translateX(' + push + 'px)' : '';
+        });
+        if (!animate) {
+          void $slider[0].offsetWidth;   // apply instantly, then restore the animation
+          $all.each(function () { this.style.transition = ''; });
+        }
+      };
+
+      $slider.on('init', function () { pushNeighbours(false); });
+      $slider.on('beforeChange', function () { setTimeout(function () { pushNeighbours(true); }, 0); });
+      $slider.on('afterChange', function () { pushNeighbours(false); });
+      $slider.on('setPosition', function () { pushNeighbours(false); });
+
       $slider.slick({
         centerMode: true,
-        centerPadding: '9vw',   // how much of the outer works peeks in at the edges
+        variableWidth: true,    // each work keeps its own width → equal gaps (see css --works-gap)
         slidesToShow: 3,
         infinite: true,
         dots: true,
@@ -129,9 +171,12 @@ window.addEventListener('load', function () {
         cssEase: 'cubic-bezier(.65, 0, .35, 1)',
         swipeToSlide: true,
         responsive: [
-          { breakpoint: 768, settings: { slidesToShow: 1, centerPadding: '20vw' } }
+          { breakpoint: 768, settings: { slidesToShow: 1 } }
         ]
       });
+
+      // images change the width of each work once they load → re-measure
+      $slider.find('img').on('load', function () { $slider.slick('setPosition'); });
 
       // Side work clicked → glide it to the centre (like stepping up to it).
       // Centre work clicked → the link opens its description page.
