@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Work Title 02 | Oscar Cheung Tsun Chit 張浚哲</title>
+  <title>The Shape of Language | Oscar Cheung Tsun Chit 張浚哲</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lusitana:wght@400;700&family=Noto+Serif+JP:wght@400;500&family=Noto+Serif+TC:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lusitana:wght@400;700&family=Noto+Serif+JP:wght@400;500&family=Noto+Serif+TC:wght@500&family=Inter:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="../css/project.css">
 </head>
-<body class="page-sub">
+<body class="page-sub page-project">
 
   <button class="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu-overlay">
     <span></span><span></span><span></span>
@@ -23,9 +25,13 @@
     </ul>
   </nav>
 
-  <header id="top">
-    <a href="../index.html" class="site-logo" aria-label="Home">
-      <svg id="_レイヤー_1" data-name="レイヤー_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 841.89 595.28">
+  <main class="project-strip" id="project-strip">
+
+    <!-- ===== 1. Intro: logo, back arrow, title ===== -->
+    <section class="project-intro">
+      <!-- data-burger-trigger: the menu button appears once this logo scrolls out of view -->
+      <a href="../index.html" class="site-logo" aria-label="Home" data-burger-trigger>
+<svg id="_レイヤー_1" data-name="レイヤー_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 841.89 595.28">
   <!-- <defs>
     <style>
       .st0 {
@@ -58,65 +64,74 @@
     <path class="st0" d="M453.68,374.17c.16,2.3,1.05,4.43,2.06,6.48,1.26,2.58,2.8,5.03,4.37,7.43,1.69,2.57,3.46,5.09,5.24,7.61.98,1.38,1.72,2.93,3.41,3.45s3.54.95,5.3,1.44c9.84,2.7,19.59,5.65,29.38,8.54,5.44,1.6,10.91,3.16,16.56,3.75s11.08.09,16.58-.55c12.33-1.44,24.61-3.42,36.91-5.11,1.17-.16,1.81-1.66,1.53-2.69-.35-1.26-1.52-1.69-2.69-1.53-9.79,1.35-19.56,2.81-29.34,4.14-5.25.71-10.9,1.48-16.36,1.61-2.01.05-4.02,0-6.02-.18-.49-.05-.98-.1-1.48-.16-.57-.07.19.03-.16-.02-.3-.04-.59-.09-.89-.13-.99-.16-1.98-.34-2.96-.55-5.1-1.08-10.09-2.66-15.07-4.15-10.15-3.05-20.33-6-30.58-8.74l1.31,1.01c-2.77-3.91-5.58-7.8-8.13-11.86-1.15-1.83-2.26-3.69-3.2-5.64-.36-.74-.69-1.49-.95-2.27-.13-.39-.23-.78-.34-1.18-.15-.56-.07-.13-.11-.68-.19-2.79-4.57-2.82-4.38,0h0Z"/>
   </g>
 </svg>
-    </a>
-  </header>
+      </a>
 
-  <main class="page work-detail">
-    <p class="crumbs"><a href="../works.html">Works</a> / Work Title 02</p>
+      <a class="project-arrow project-arrow--prev" href="work-01.html" aria-label="Previous work" data-work-prev><svg viewBox="0 0 50 98" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="49,1 1,49 49,97"/></svg></a>
 
-    <div class="work-detail__head">
-      <h1 class="section-title">Work Title 02</h1>
-      <dl class="work-detail__meta">
-        <div><dt>YEAR</dt><dd>[Year]</dd></div>
-        <div><dt>CATEGORY</dt><dd>[Poster / Branding / ...]</dd></div>
-        <div><dt>CLIENT</dt><dd>[Client or Personal]</dd></div>
-        <div><dt>ROLE</dt><dd>[Art direction, design ...]</dd></div>
-      </dl>
-    </div>
+      <div class="project-intro__title">
+        <div>
+          <h1>The Shape of Language</h1>
+          <p>Book Design</p>
+        </div>
+        <p class="project-intro__date">2025.06</p>
+      </div>
+    </section>
 
-    <figure class="work-detail__main img-frame">
-      <!-- PHOTO: replace src -->
-      <img src="../images/works/work-02-main.jpg" alt="Work Title 02 — main image">
+    <figure class="project-cover">
+      <img src="../images/works/brunomonguzzibooketinweb.webp" alt="The Shape of Language — printed books laid out">
     </figure>
 
-    <div class="work-detail__body">
-      <h3>About this work</h3>
-      <div>
-        <p>[Describe the brief, the idea and the story behind this work.]</p>
-        <p>[Describe the process — typography, colour, materials, how music or another idea shaped it.]</p>
-      </div>
+    <!-- ===== 2. Statement ===== -->
+    <div class="project-text" style="--gap: 29vh; --top: 57vh; --w: 43vh;">
+      <h2>Language is not only something to be read.</h2>
+      <p>For Bruno Monguzzi, language was also something to be seen: the shapes of letters, the expanse of white space, the rhythm of a composition, and its relationship to space. He saw graphic design as more than a way to deliver information. To him it was a visual language for creating meaning.</p>
+      <p>The Shape of Language follows Monguzzi's design philosophy through his work. What emerges is not the pursuit of a particular style, but clear structure and rich expression born from a deep understanding of the subject.</p>
+      <p><strong>Letters become form, and form becomes meaning.</strong></p>
     </div>
 
-    <div class="work-detail__gallery">
-      <figure class="img-frame"><img src="../images/works/work-02-detail-1.jpg" alt="Work Title 02 — detail 1"></figure>
-      <figure class="img-frame"><img src="../images/works/work-02-detail-2.jpg" alt="Work Title 02 — detail 2"></figure>
-    </div>
+    <!-- ===== 3. Spreads =====
+         --top: from top of screen · --h: image height · --gap: space before -->
+    <figure class="project-panel" style="--gap: 56vh; --top: 10vh; --h: 82vh;">
+      <img src="../images/shapeoflanguage/shapeoflanguagecover.webp" alt="The Shape of Language — cover">
+    </figure>
 
-    <nav class="work-pager" aria-label="Other works">
-      <a href="work-01.html">&larr; Previous</a>
-      <a href="../works.html">All works</a>
-      <a href="work-03.html">Next &rarr;</a>
-    </nav>
+    <figure class="project-panel" style="--gap: 30vh; --top: 10vh; --h: 82vh;">
+      <img src="../images/shapeoflanguage/shapeoflanguagep2-3.webp" alt="Pages 2–3 — Bruno Monguzzi portrait and quote">
+    </figure>
+
+    <figure class="project-panel" style="--gap: 30vh; --top: 10vh; --h: 82vh;">
+      <img src="../images/shapeoflanguage/shapeoflanguagep4-5.webp" alt="Pages 4–5 — Geometric">
+    </figure>
+
+    <figure class="project-panel" style="--gap: 30vh; --top: 10vh; --h: 82vh;">
+      <img src="../images/shapeoflanguage/shapeoflanguagep6-7.webp" alt="Pages 6–7 — Typography is a dance of the eyes">
+    </figure>
+
+    <figure class="project-panel" style="--gap: 30vh; --top: 10vh; --h: 82vh;">
+      <img src="../images/shapeoflanguage/shapeoflanguagep8-9.webp" alt="Pages 8–9 — Designing the time of reading">
+    </figure>
+
+    <figure class="project-panel" style="--gap: 30vh; --top: 10vh; --h: 82vh;">
+      <img src="../images/shapeoflanguage/shapeoflanguagep10-11.webp" alt="Pages 10–11 — Monguzzi's logos and timeline">
+    </figure>
+
+    <!-- ===== 4. Paper specifications ===== -->
+    <dl class="project-spec" style="--gap: 12vh; --top: 69vh; --w: 50vh;">
+      <dt>Paper Specifications</dt>
+      <dd>
+        <h3>Cover</h3>
+        <p><strong>Kirabiki-FS HG</strong>, White,</p>
+        <p>Shiroku-ban (788 × 1091 mm), short grain, 110 kg (approx. 128 gsm)</p>
+        <h3>Text pages</h3>
+        <p><strong>Minutes GA-FS</strong>, Snow White,</p>
+        <p>Shiroku-ban (788 × 1091 mm), short grain, 100 kg (approx. 116 gsm)</p>
+      </dd>
+    </dl>
+
+    <a class="project-arrow project-arrow--next" href="work-03.html" aria-label="Next work" data-work-next><svg viewBox="0 0 50 98" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="1,1 49,49 1,97"/></svg></a>
   </main>
 
-  <footer class="site-footer">
-    <nav class="site-footer__nav" aria-label="Footer">
-      <a href="../profile.html">Profile</a>
-      <a href="../works.html">Works</a>
-      <a href="mailto:ewrcheung@gmail.com">Contact</a>
-      <!-- INSTAGRAM: replace href with your profile URL -->
-      <a href="#" class="site-footer__ig" aria-label="Instagram" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>
-          <circle cx="12" cy="12" r="4.3"/>
-          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/>
-        </svg>
-      </a>
-    </nav>
-    <a href="#top" class="site-footer__top" data-back-to-top>Back to top</a>
-    <p class="site-footer__copy">&copy; <span data-year>2026</span> CTCEWR</p>
-  </footer>
-
   <script src="../js/main.js"></script>
+  <script src="../js/work.js"></script>
 </body>
 </html>

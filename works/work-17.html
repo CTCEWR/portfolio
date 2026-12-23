@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Work Title 17 | Oscar Cheung Tsun Chit 張浚哲</title>
+  <title>Hodoke you | Oscar Cheung Tsun Chit 張浚哲</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lusitana:wght@400;700&family=Noto+Serif+JP:wght@400;500&family=Noto+Serif+TC:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lusitana:wght@400;700&family=Noto+Serif+JP:wght@400;500&family=Noto+Serif+TC:wght@500&family=Inter:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="../css/project.css">
 </head>
-<body class="page-sub">
+<body class="page-sub page-project">
 
   <button class="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu-overlay">
     <span></span><span></span><span></span>
@@ -23,9 +25,13 @@
     </ul>
   </nav>
 
-  <header id="top">
-    <a href="../index.html" class="site-logo" aria-label="Home">
-      <svg id="_レイヤー_1" data-name="レイヤー_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 841.89 595.28">
+  <main class="project-strip" id="project-strip">
+
+    <!-- ===== 1. Intro: logo, back arrow, title ===== -->
+    <section class="project-intro" style="--intro-w: 87vh;">
+      <!-- data-burger-trigger: the menu button appears once this logo scrolls out of view -->
+      <a href="../index.html" class="site-logo" aria-label="Home" data-burger-trigger>
+<svg id="_レイヤー_1" data-name="レイヤー_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 841.89 595.28">
   <!-- <defs>
     <style>
       .st0 {
@@ -58,65 +64,122 @@
     <path class="st0" d="M453.68,374.17c.16,2.3,1.05,4.43,2.06,6.48,1.26,2.58,2.8,5.03,4.37,7.43,1.69,2.57,3.46,5.09,5.24,7.61.98,1.38,1.72,2.93,3.41,3.45s3.54.95,5.3,1.44c9.84,2.7,19.59,5.65,29.38,8.54,5.44,1.6,10.91,3.16,16.56,3.75s11.08.09,16.58-.55c12.33-1.44,24.61-3.42,36.91-5.11,1.17-.16,1.81-1.66,1.53-2.69-.35-1.26-1.52-1.69-2.69-1.53-9.79,1.35-19.56,2.81-29.34,4.14-5.25.71-10.9,1.48-16.36,1.61-2.01.05-4.02,0-6.02-.18-.49-.05-.98-.1-1.48-.16-.57-.07.19.03-.16-.02-.3-.04-.59-.09-.89-.13-.99-.16-1.98-.34-2.96-.55-5.1-1.08-10.09-2.66-15.07-4.15-10.15-3.05-20.33-6-30.58-8.74l1.31,1.01c-2.77-3.91-5.58-7.8-8.13-11.86-1.15-1.83-2.26-3.69-3.2-5.64-.36-.74-.69-1.49-.95-2.27-.13-.39-.23-.78-.34-1.18-.15-.56-.07-.13-.11-.68-.19-2.79-4.57-2.82-4.38,0h0Z"/>
   </g>
 </svg>
-    </a>
-  </header>
+      </a>
 
-  <main class="page work-detail">
-    <p class="crumbs"><a href="../works.html">Works</a> / Work Title 17</p>
+      <a class="project-arrow project-arrow--prev" href="work-16.html" aria-label="Previous work" data-work-prev><svg viewBox="0 0 50 98" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="49,1 1,49 49,97"/></svg></a>
 
-    <div class="work-detail__head">
-      <h1 class="section-title">Work Title 17</h1>
-      <dl class="work-detail__meta">
-        <div><dt>YEAR</dt><dd>[Year]</dd></div>
-        <div><dt>CATEGORY</dt><dd>[Poster / Branding / ...]</dd></div>
-        <div><dt>CLIENT</dt><dd>[Client or Personal]</dd></div>
-        <div><dt>ROLE</dt><dd>[Art direction, design ...]</dd></div>
-      </dl>
-    </div>
+      <div class="project-intro__title">
+        <div>
+          <h1>Hodoke you</h1>
+          <p>Shop tool, Advertising</p>
+        </div>
+        <p class="project-intro__date">2026.08</p>
+      </div>
+    </section>
 
-    <figure class="work-detail__main img-frame">
-      <!-- PHOTO: replace src -->
-      <img src="../images/works/work-17-main.jpg" alt="Work Title 17 — main image">
+    <!-- cover painting: transparent image, runs off the bottom of the screen on purpose -->
+    <figure class="project-panel" style="--gap: -3vh; --top: -5vh; --h: 126vh;">
+      <img src="../images/hodokeyou/maleinonsen.webp" alt="Painting of a man melting into the bathwater">
     </figure>
 
-    <div class="work-detail__body">
-      <h3>About this work</h3>
-      <div>
-        <p>[Describe the brief, the idea and the story behind this work.]</p>
-        <p>[Describe the process — typography, colour, materials, how music or another idea shaped it.]</p>
+    <!-- ===== 2. Statement ===== -->
+    <div class="project-text" style="--gap: 3vh; --top: 56vh; --w: 52vh;">
+      <h2>Melting Away, Myself</h2>
+      <p>At the end of the day, a tense mind and body slowly unwind.</p>
+      <p>HODOKEYOU is a public bathhouse made for exactly this moment. Sharp-edged tension and pent-up worry lose their outlines as the steam wraps around you, and they soften and come undone, as if melting.</p>
+      <p>Instead of crisp, straight lines, the space is wrapped in melting visuals, where edges bleed, drip, and blur into one another.</p>
+      <p>The faces of the people and the logo mark share the same touch, with outlines that seem to dissolve. This way, you can feel yourself "unwinding" from the moment you arrive.</p>
+    </div>
+
+    <!-- ===== 3. Posters (project-panel--shadow: drop shadow behind the image)
+         --top: from top of screen · --h: image height · --gap: space before · --cap: space above caption -->
+    <figure class="project-panel project-panel--shadow" style="--gap: 46.5vh; --top: 11vh; --h: 67.6vh; --cap: 3.6vh;">
+      <img src="../images/hodokeyou/men.webp" alt="HODOKE YOU poster — male">
+      <figcaption>1 ｜ Poster(Male)</figcaption>
+    </figure>
+
+    <figure class="project-panel project-panel--shadow" style="--gap: 15vh; --top: 11vh; --h: 67.6vh; --cap: 3.6vh;">
+      <img src="../images/hodokeyou/girl.webp" alt="HODOKE YOU poster — female">
+      <figcaption>2 ｜ Poster(Female)</figcaption>
+    </figure>
+
+    <figure class="project-panel project-panel--shadow" style="--gap: 15vh; --top: 19vh; --h: 53.6vh; --cap: 9.6vh;">
+      <img src="../images/hodokeyou/child.webp" alt="HODOKE YOU poster — children">
+      <figcaption>3 ｜ Poster(Child)</figcaption>
+    </figure>
+
+    <figure class="project-panel project-panel--shadow" style="--gap: 15vh; --top: 11vh; --h: 67.6vh; --cap: 3.6vh;">
+      <img src="../images/hodokeyou/oldman.webp" alt="HODOKE YOU poster — elderly">
+      <figcaption>4 ｜ Poster(Elderly)</figcaption>
+    </figure>
+
+    <div class="project-text" style="--gap: 19vh; --top: 75vh; --w: 43vh;">
+      <p>Brushstrokes resemble the flow of people.<br>
+      Each one is a separate movement, yet seen from a distance, the boundaries between them vanish. Both the momentum of a brush and the pace of footsteps have an unseen "breath," and when those breaths overlap, the movement looks as if it is melting.<br>
+      This expression sets the beauty of individual movements gathering into a smooth whole against two kinds of flow, brushstrokes and a crowd.</p>
+    </div>
+
+    <!-- ===== 4. Concept: free layout (project-free) — each child is placed with --fx / --fy (from the block's top-left) and --fw (width) -->
+    <div class="project-panel project-free" style="--gap: 14.5vh; --top: 0; --fwidth: 112.5vh;">
+      <div class="project-text" style="--fx: 0; --fy: 14vh; --fw: 30vh;">
+        <h3>Concept</h3>
+      </div>
+      <!-- title centred over the three textures (they span 0–94.5vh, so the centre is 47.25vh) -->
+      <div class="project-text is-centred" style="--fx: 47.25vh; --fy: 24vh;">
+        <h3>Melting Pigments × Bathhouse</h3>
+      </div>
+      <img src="../images/hodokeyou/red.webp" alt="Pink pigment texture" style="--fx: 0; --fy: 34vh; --h: 24.5vh;">
+      <img src="../images/hodokeyou/blue.webp" alt="Blue pigment texture" style="--fx: 35vh; --fy: 34vh; --h: 24.5vh;">
+      <img src="../images/hodokeyou/yellow.webp" alt="Yellow pigment texture" style="--fx: 70vh; --fy: 34vh; --h: 24.5vh;">
+      <!-- labels centred under each texture -->
+      <span class="project-free__label is-centred" style="--fx: 12.2vh; --fy: 60.5vh;">Female</span>
+      <span class="project-free__label is-centred" style="--fx: 47.25vh; --fy: 60.5vh;">Male</span>
+      <span class="project-free__label is-centred" style="--fx: 82.25vh; --fy: 60.5vh;">Child</span>
+      <div class="project-text" style="--fx: 69vh; --fy: 70vh; --fw: 43.5vh;">
+        <p>Each of the three is expressed as a distinct pigment (image color), and the way those pigments melt into one another and blend together in the bathwater is painted with a thick, impasto texture.<br>
+        The three colors are applied thickly as independent "individuals," but somewhere in the image I always include a boundary where they touch, melt together, and bleed into one another.<br>
+        This becomes the visual core of the theme "a bathhouse is a place where things melt."</p>
       </div>
     </div>
 
-    <div class="work-detail__gallery">
-      <figure class="img-frame"><img src="../images/works/work-17-detail-1.jpg" alt="Work Title 17 — detail 1"></figure>
-      <figure class="img-frame"><img src="../images/works/work-17-detail-2.jpg" alt="Work Title 17 — detail 2"></figure>
-    </div>
+    <!-- ===== 5. Products ===== -->
+    <figure class="project-panel" style="--gap: 20vh; --top: 16.5vh; --h: 66vh; --cap: 9.3vh;">
+      <img src="../images/hodokeyou/loungewear(maleandfemale).webp" alt="Man and woman resting in the loungewear">
+      <figcaption>5 ｜ Loungewear (Men's and Women's)</figcaption>
+    </figure>
 
-    <nav class="work-pager" aria-label="Other works">
-      <a href="work-16.html">&larr; Previous</a>
-      <a href="../works.html">All works</a>
-      <a href="work-18.html">Next &rarr;</a>
-    </nav>
+    <figure class="project-panel" style="--gap: 28vh; --top: 17.3vh; --h: 66vh; --cap: 8.5vh;">
+      <img src="../images/hodokeyou/Loungewear(Kids').webp" alt="Two children in the kids' loungewear">
+      <figcaption>6 ｜ Loungewear (Kids')</figcaption>
+    </figure>
+
+    <figure class="project-panel" style="--gap: 20vh; --top: 19vh; --h: 64.5vh; --cap: 8.3vh;">
+      <img src="../images/hodokeyou/towelfemale.webp" alt="Pink towel on a sauna bench">
+      <figcaption>7 ｜ Towel (Female, Male, Kid)</figcaption>
+    </figure>
+
+    <figure class="project-panel" style="--gap: 11.8vh; --top: 19vh; --h: 64.5vh;">
+      <img src="../images/hodokeyou/towelmen.webp" alt="Blue towel hanging in a bathhouse">
+    </figure>
+
+    <figure class="project-panel" style="--gap: 10.4vh; --top: 19vh; --h: 64.5vh;">
+      <img src="../images/hodokeyou/towelkid.webp" alt="Yellow towel on a bench by the bath">
+    </figure>
+
+    <figure class="project-panel" style="--gap: 12.8vh; --top: 19vh; --h: 64.5vh; --cap: 8.3vh;">
+      <img src="../images/hodokeyou/saunamat.webp" alt="Stacked sauna mats in pink, blue and yellow">
+      <figcaption>8 ｜ Sauna Mat</figcaption>
+    </figure>
+
+    <figure class="project-panel" style="--gap: 8vh; --top: 19vh; --h: 64.5vh; --cap: 8.3vh;">
+      <img src="../images/hodokeyou/saunahat.webp" alt="Two people wearing the sauna hats">
+      <figcaption>9 ｜ Sauna Hat</figcaption>
+    </figure>
+
+    <a class="project-arrow project-arrow--next" href="work-18.html" aria-label="Next work" data-work-next><svg viewBox="0 0 50 98" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="1,1 49,49 1,97"/></svg></a>
   </main>
 
-  <footer class="site-footer">
-    <nav class="site-footer__nav" aria-label="Footer">
-      <a href="../profile.html">Profile</a>
-      <a href="../works.html">Works</a>
-      <a href="mailto:ewrcheung@gmail.com">Contact</a>
-      <!-- INSTAGRAM: replace href with your profile URL -->
-      <a href="#" class="site-footer__ig" aria-label="Instagram" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>
-          <circle cx="12" cy="12" r="4.3"/>
-          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/>
-        </svg>
-      </a>
-    </nav>
-    <a href="#top" class="site-footer__top" data-back-to-top>Back to top</a>
-    <p class="site-footer__copy">&copy; <span data-year>2026</span> CTCEWR</p>
-  </footer>
-
   <script src="../js/main.js"></script>
+  <script src="../js/work.js"></script>
 </body>
 </html>
