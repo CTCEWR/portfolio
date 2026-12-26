@@ -65,7 +65,9 @@
   flex: none;
   height: 100vh;
 }
-.project-cover img { height: 100%; width: auto; max-width: none; }
+.project-cover img,
+.project-cover video { height: 100%; width: auto; max-width: none; }
+.project-cover video { display: block; }
 
 /* ---------- panels ---------- */
 .project-panel {
@@ -73,11 +75,15 @@
   margin-top: var(--top, 18vh);
   margin-left: var(--gap, 32vh);
 }
-.project-panel img {
+.project-panel img,
+.project-panel video {
   height: var(--h, 70vh);
   width: auto;
   max-width: none;
 }
+.project-panel video { display: block; }
+/* hides a thin dark line baked into the edge of some video files */
+.project-panel video.video-trim { clip-path: inset(1.5%); }
 .project-panel figcaption {
   margin-top: var(--cap, 4.5vh);
   font-size: clamp(12px, 1.25vh, 18px);
@@ -100,6 +106,7 @@
   top: var(--fy, 0);
 }
 .project-panel.project-free > .project-text { width: var(--fw, 43vh); margin: 0; }
+.project-panel.project-free > figcaption { margin: 0; }
 /* centred on --fx instead of starting there
    (.project-text.is-centred is listed so it beats the fade-in rule that resets transform on text in panels) */
 .project-panel.project-free > .is-centred,
@@ -108,6 +115,15 @@
   transform: translateX(-50%);
   text-align: center;
   white-space: nowrap;
+}
+.project-free__cross {
+  width: 12.3vh;
+  height: 12.3vh;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+  overflow: visible;
 }
 .project-free__label {
   font-size: clamp(12px, 1.25vh, 18px);
@@ -219,6 +235,100 @@
   transition: opacity .8s var(--ease);
 }
 .project-panel.cup-shuffle .cup-shuffle__slot img.is-shown { opacity: 1; }
+
+/* Helvetica text block (work-19 "365") */
+.project-sans,
+.project-sans h2,
+.project-sans h3,
+.project-sans p { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+
+/* big centred "365" with its text below */
+.project-365 { text-align: center; }
+.project-text.project-365 h2 {
+  font-size: 35vh;
+  line-height: 1;
+  letter-spacing: -.03em;
+  margin: 0 0 15vh;
+}
+.project-365 p {
+  max-width: 52vh;
+  margin: 0 auto;
+}
+.project-text.project-365 p { font-size: 2.15vh; line-height: 1.6; }
+
+/* scene block: number + two-line title + coloured text box + sticker sheet */
+.scene-num {
+  font-weight: 700;
+  font-size: 11vh;
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+.scene-title {
+  font-weight: 700;
+  font-size: 3.6vh;
+  line-height: 1.19;
+}
+.scene-lead { width: var(--fw, 47vh); }
+.scene-lead p { font-size: 1.75vh; line-height: 1.7; }
+.scene-lead p + p { margin-top: 1.8em; }
+.scene-box {
+  width: 40.3vh;
+  height: 50.8vh;
+  padding: 8vh 2.4vh 2vh 2.2vh;
+  background: var(--box, #e1eff4);
+}
+.scene-box p { font-size: 2.15vh; line-height: 1.6; }
+.project-panel.project-free > .scene-stickers { height: 57vh; }
+
+/* long web page shown in a browser window; visitors scroll it up and down themselves (js/work.js lets the wheel through) */
+.site-browser {
+  --bar: 3.2vh;
+  display: flex;
+  flex-direction: column;
+  width: var(--bw, 110vh);
+  height: var(--h, 70vh);
+  background: #fff;
+  border-radius: .8vh;
+  overflow: hidden;
+  box-shadow: 0 1.4vh 3.2vh rgba(0, 0, 0, .12), 0 .3vh .8vh rgba(0, 0, 0, .06);
+}
+.site-browser__bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: .7vh;
+  height: var(--bar);
+  padding: 0 1.4vh;
+  background: #e4e4e1;
+}
+.site-browser__bar span {
+  width: 1.1vh;
+  height: 1.1vh;
+  border-radius: 50%;
+  background: #c2c2be;
+}
+.site-browser__view {
+  flex: 1;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, .35) transparent;
+}
+.site-browser__view:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.site-browser__hint { opacity: .55; }
+/* a real web page instead of a screenshot */
+.site-browser__frame {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: #fff;
+}
+.project-panel .site-browser__view img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 
 /* ---------- arrows ---------- */
 .project-arrow {

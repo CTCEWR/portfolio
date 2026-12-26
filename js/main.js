@@ -1,19 +1,47 @@
 /* ==========================================================================
    Oscar Cheung Tsun Chit — Portfolio scripts
    ========================================================================== */
-document.body.classList.add('loading-active');
+/* ---------- Loading screen (css/loader.css) ----------
+   Covers the page until all its photos have loaded, so they appear all at once.
+   Stays at least MIN_MS (so the logo animation can play) and at most MAX_MS
+   (so a very large photo on a slow connection never keeps the page hidden). */
+(function () {
+  var loader = document.getElementById('loading-screen');
+  var body = document.body;
+  if (!loader) { body.classList.add('is-loaded'); return; }
 
-window.addEventListener('load', function () {
-  const loader = document.getElementById('loading-screen');
+  var isHome = body.classList.contains('page-home');
+  var MIN_MS = isHome ? 3000 : 1500;
+  var MAX_MS = 10000;
 
-  if (!loader) return;
+  /* sub pages: draw the logo already on the page inside the loader */
+  var wrapper = loader.querySelector('.loader-wrapper');
+  if (wrapper && !wrapper.querySelector('svg')) {
+    var logo = document.querySelector('.site-logo svg, .hero__logo svg');
+    if (logo) {
+      var copy = logo.cloneNode(true);
+      copy.removeAttribute('id');
+      wrapper.appendChild(copy);
+    }
+  }
 
-  setTimeout(() => {
+  body.classList.add('loading-active');
+
+  var done = false;
+  var hide = function () {
+    if (done) return;
+    done = true;
     loader.classList.add('loader-hidden');
-    document.body.classList.add('is-loaded');   // starts the hero intro animation (css/home-anim.css)
-    document.body.classList.remove('loading-active');
-  }, 3000);
-});
+    body.classList.add('is-loaded');   // starts the hero intro animation on the home page (css/home-anim.css)
+    body.classList.remove('loading-active');
+  };
+  /* performance.now() counts from when the page was opened */
+  var after = function (ms) { setTimeout(hide, Math.max(0, ms - performance.now())); };
+
+  if (document.readyState === 'complete') after(MIN_MS);
+  else window.addEventListener('load', function () { after(MIN_MS); });
+  after(MAX_MS);
+})();
 
 (function () {
   'use strict';

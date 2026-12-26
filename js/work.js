@@ -29,11 +29,47 @@
 
   /* vertical mouse wheel → horizontal scroll */
   strip.addEventListener('wheel', function (e) {
+    /* inside a box that scrolls up/down (data-scroll-y), let it scroll; at its top/bottom the strip takes over again */
+    var box = e.target.closest && e.target.closest('[data-scroll-y]');
+    if (box && e.deltaY !== 0) {
+      var canDown = box.scrollTop + box.clientHeight < box.scrollHeight - 1;
+      var canUp = box.scrollTop > 0;
+      if ((e.deltaY > 0 && canDown) || (e.deltaY < 0 && canUp)) return;
+    }
     if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
       e.preventDefault();
       strip.scrollLeft += e.deltaY;
     }
   }, { passive: false });
+
+  /* a live website in an iframe: when it is scrolled to its top/bottom, the wheel moves the strip again.
+     Only works when the page is served from a web server (same origin); opened as a file, the iframe just scrolls by itself. */
+  Array.prototype.forEach.call(strip.querySelectorAll('.site-browser__frame'), function (frame) {
+    frame.addEventListener('load', function () {
+      try {
+        var win = frame.contentWindow;
+        var root = win.document.scrollingElement || win.document.documentElement;
+        /* the element that actually scrolls (some sites scroll <body> instead of the page) */
+        var scroller = function (el) {
+          for (; el && el.nodeType === 1; el = el.parentElement) {
+            var oy = win.getComputedStyle(el).overflowY;
+            if ((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 1) return el;
+          }
+          return root;
+        };
+        win.addEventListener('wheel', function (e) {
+          if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+          var box = scroller(e.target);
+          var atBottom = box.scrollTop + box.clientHeight >= box.scrollHeight - 1;
+          var atTop = box.scrollTop <= 0;
+          if ((e.deltaY > 0 && atBottom) || (e.deltaY < 0 && atTop)) {
+            e.preventDefault();
+            strip.scrollLeft += e.deltaY;
+          }
+        }, { passive: false });
+      } catch (err) { /* different origin: leave the iframe alone */ }
+    });
+  });
 
   /* cup line-up: every 2 seconds each cup cross-fades into a different flavour */
   var shuffle = strip.querySelector('[data-cup-shuffle]');
@@ -84,6 +120,32 @@
           var t = slot.front; slot.front = slot.back; slot.back = t;
         });
       }, 2000);
+    }
+  }
+
+  /* videos marked data-autoplay: play (muted, looping) while on screen, pause when off screen */
+  var videos = Array.prototype.slice.call(strip.querySelectorAll('video[data-autoplay]'));
+  if (videos.length) {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) {
+      videos.forEach(function (v) { v.controls = true; });   /* no autoplay: let the visitor start it */
+    } else {
+      videos.forEach(function (v) { v.muted = true; v.loop = true; v.playsInline = true; });
+      var playIfAllowed = function (v) {
+        var p = v.play();
+        if (p && p.catch) p.catch(function () { v.controls = true; });   /* browser blocked autoplay: show controls instead */
+      };
+      if ('IntersectionObserver' in window) {
+        var vio = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) playIfAllowed(entry.target);
+            else entry.target.pause();
+          });
+        }, { root: strip, threshold: 0.15 });
+        videos.forEach(function (v) { vio.observe(v); });
+      } else {
+        videos.forEach(playIfAllowed);
+      }
     }
   }
 

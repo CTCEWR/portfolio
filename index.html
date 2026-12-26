@@ -20,11 +20,13 @@
   <link rel="stylesheet" href="css/header.css">
   <link rel="stylesheet" href="css/reset.css">
 
+  <script>document.documentElement.classList.add('has-loader');</script>
+  <link rel="stylesheet" href="css/loader.css">
 </head>
 
 
 <body class="page-home">
-  <div id="loading-screen">
+  <div id="loading-screen" aria-hidden="true">
     <div class="loader-wrapper">
 <svg id="_レイヤー_1" data-name="レイヤー_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 841.89 595.28">
   <!-- <defs>
@@ -203,16 +205,13 @@
     </section>
   </main>
 
-  <!-- =========================================================
-       FOOTER
-       ========================================================= -->
   <footer class="site-footer">
     <nav class="site-footer__nav" aria-label="Footer">
       <a href="profile.html">Profile</a>
       <a href="works.html">Works</a>
       <a href="mailto:ewrcheung@gmail.com">Contact</a>
       <!-- INSTAGRAM: replace href with your profile URL -->
-      <a href="#" class="site-footer__ig" aria-label="Instagram" target="_blank" rel="noopener">
+      <a href="https://www.instagram.com/c.t.c_oc/" class="site-footer__ig" aria-label="Instagram" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>
           <circle cx="12" cy="12" r="4.3"/>

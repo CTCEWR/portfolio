@@ -3,13 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Work Title 19 | Oscar Cheung Tsun Chit 張浚哲</title>
+  <title>365 | Oscar Cheung Tsun Chit 張浚哲</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lusitana:wght@400;700&family=Noto+Serif+JP:wght@400;500&family=Noto+Serif+TC:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lusitana:wght@400;700&family=Noto+Serif+JP:wght@400;500&family=Noto+Serif+TC:wght@500&family=Inter:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="../css/project.css">
+  <script>document.documentElement.classList.add('has-loader');</script>
+  <link rel="stylesheet" href="../css/loader.css">
 </head>
-<body class="page-sub">
+<body class="page-sub page-project">
+
+  <div id="loading-screen" aria-hidden="true"><div class="loader-wrapper"></div><div class="loading-text">Loading...</div></div>
 
   <button class="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu-overlay">
     <span></span><span></span><span></span>
@@ -23,9 +29,13 @@
     </ul>
   </nav>
 
-  <header id="top">
-    <a href="../index.html" class="site-logo" aria-label="Home">
-      <svg id="_レイヤー_1" data-name="レイヤー_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 841.89 595.28">
+  <main class="project-strip" id="project-strip">
+
+    <!-- ===== 1. Intro: logo, back arrow, title ===== -->
+    <section class="project-intro" style="--intro-w: 86.6vh;">
+      <!-- data-burger-trigger: the menu button appears once this logo scrolls out of view -->
+      <a href="../index.html" class="site-logo" aria-label="Home" data-burger-trigger>
+<svg id="_レイヤー_1" data-name="レイヤー_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 841.89 595.28">
   <!-- <defs>
     <style>
       .st0 {
@@ -58,65 +68,124 @@
     <path class="st0" d="M453.68,374.17c.16,2.3,1.05,4.43,2.06,6.48,1.26,2.58,2.8,5.03,4.37,7.43,1.69,2.57,3.46,5.09,5.24,7.61.98,1.38,1.72,2.93,3.41,3.45s3.54.95,5.3,1.44c9.84,2.7,19.59,5.65,29.38,8.54,5.44,1.6,10.91,3.16,16.56,3.75s11.08.09,16.58-.55c12.33-1.44,24.61-3.42,36.91-5.11,1.17-.16,1.81-1.66,1.53-2.69-.35-1.26-1.52-1.69-2.69-1.53-9.79,1.35-19.56,2.81-29.34,4.14-5.25.71-10.9,1.48-16.36,1.61-2.01.05-4.02,0-6.02-.18-.49-.05-.98-.1-1.48-.16-.57-.07.19.03-.16-.02-.3-.04-.59-.09-.89-.13-.99-.16-1.98-.34-2.96-.55-5.1-1.08-10.09-2.66-15.07-4.15-10.15-3.05-20.33-6-30.58-8.74l1.31,1.01c-2.77-3.91-5.58-7.8-8.13-11.86-1.15-1.83-2.26-3.69-3.2-5.64-.36-.74-.69-1.49-.95-2.27-.13-.39-.23-.78-.34-1.18-.15-.56-.07-.13-.11-.68-.19-2.79-4.57-2.82-4.38,0h0Z"/>
   </g>
 </svg>
-    </a>
-  </header>
+      </a>
 
-  <main class="page work-detail">
-    <p class="crumbs"><a href="../works.html">Works</a> / Work Title 19</p>
+      <a class="project-arrow project-arrow--prev" href="work-18.html" aria-label="Previous work" data-work-prev><svg viewBox="0 0 50 98" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="49,1 1,49 49,97"/></svg></a>
 
-    <div class="work-detail__head">
-      <h1 class="section-title">Work Title 19</h1>
-      <dl class="work-detail__meta">
-        <div><dt>YEAR</dt><dd>[Year]</dd></div>
-        <div><dt>CATEGORY</dt><dd>[Poster / Branding / ...]</dd></div>
-        <div><dt>CLIENT</dt><dd>[Client or Personal]</dd></div>
-        <div><dt>ROLE</dt><dd>[Art direction, design ...]</dd></div>
-      </dl>
-    </div>
+      <div class="project-intro__title">
+        <div>
+          <h1>365</h1>
+          <p>Exhibition</p>
+        </div>
+        <p class="project-intro__date">2026.08</p>
+      </div>
+    </section>
 
-    <figure class="work-detail__main img-frame">
-      <!-- PHOTO: replace src -->
-      <img src="../images/works/work-19-main.jpg" alt="Work Title 19 — main image">
+    <!-- cover: the exhibition wall -->
+    <figure class="project-cover">
+      <img src="../images/365/life.webp" alt="Visitors in front of the 365 exhibition wall">
     </figure>
 
-    <div class="work-detail__body">
-      <h3>About this work</h3>
-      <div>
-        <p>[Describe the brief, the idea and the story behind this work.]</p>
-        <p>[Describe the process — typography, colour, materials, how music or another idea shaped it.]</p>
+    <!-- ===== 2. Statement (site font) ===== -->
+    <div class="project-text" style="--gap: 22vh; --top: 55vh; --w: 51.5vh;">
+      <h3>Fun, Even at the End of Life</h3>
+      <p>People live a limited span of time, stacking up 365 days at a time. When they hear the word "shukatsu" (end-of-life planning), many may imagine something heavy and somewhat lonely. This exhibition, "365," overturns that assumption.<br>
+      Facing the end of life is a kind of "preparation": a chance to look back on the days gone by, and to live each day ahead more richly and more true to yourself.<br>
+      It is never a sad thing. Rather, it is a positive act that celebrates life.<br>
+      For this exhibition, we drew on the design philosophy of Swiss Style: clear compositions built on a grid, typography stripped of everything unnecessary, and a visual language that pursues functional beauty. With these, we translated the complex and emotional theme of end-of-life planning into a form that anyone can understand intuitively.</p>
+    </div>
+
+    <!-- ===== everything from here to the end text is set in Helvetica (project-sans) ===== -->
+
+    <!-- big 365 + intro -->
+    <div class="project-text project-sans project-365" style="--gap: 21.8vh; --top: 5.7vh; --w: 58vh;">
+      <h2>365</h2>
+      <p>365 days—time that has flowed equally for everyone, from the day we were born until today. In the rush of daily life, we often forget the weight carried in each of those days. Through this exhibition, We hope you can gently remember it once again.</p>
+    </div>
+
+    <!-- ===== 00 Life Passport ===== -->
+    <div class="project-panel project-free project-sans" style="--gap: 25.4vh; --top: 0; --fwidth: 61vh;">
+      <p class="scene-num" style="--fx: 0; --fy: 11.8vh;">00</p>
+      <h3 class="scene-title" style="--fx: 19.2vh; --fy: 13.6vh;">Take your Life Passport</h3>
+      <div class="scene-lead" style="--fx: 0; --fy: 27.5vh; --fw: 47vh;">
+        <p>What begins now is not a journey to contemplate the end of life. It is a journey to look back on the path you've walked so far, and to reconsider the time still ahead of you.</p>
+        <p>What do you regret?<br>What do you hope for?<br>What do you hold dear?<br>And what do you wish to leave behind?</p>
+        <p>With this passport in hand, please step forward into your own, one-of-a-kind journey of life.</p>
       </div>
     </div>
 
-    <div class="work-detail__gallery">
-      <figure class="img-frame"><img src="../images/works/work-19-detail-1.jpg" alt="Work Title 19 — detail 1"></figure>
-      <figure class="img-frame"><img src="../images/works/work-19-detail-2.jpg" alt="Work Title 19 — detail 2"></figure>
+    <figure class="project-panel" style="--gap: 5.5vh; --top: 15vh; --h: 51.3vh; --cap: 7vh;">
+      <img src="../images/365/pasportbook.webp" alt="The Life Passport, opened" style="width: 77.6vh; object-fit: cover;">
+      <figcaption>1 ｜ Life Passport</figcaption>
+    </figure>
+
+    <!-- ===== 01–04 scenes: number, title, coloured text box, sticker sheet =====
+         sticker sheets: NN-clear.webp = NN.webp with the black background removed -->
+    <div class="project-panel project-free project-sans scene" style="--gap: 18.8vh; --top: 0; --fwidth: 147.4vh; --box: #e1eff4;">
+      <p class="scene-num" style="--fx: 0; --fy: 11.8vh;">01</p>
+      <h3 class="scene-title" style="--fx: 19vh; --fy: 13vh;">Choose a scene<br>you regret in your life</h3>
+      <div class="scene-box" style="--fx: 19vh; --fy: 26.5vh;">
+        <p>"If only I had been honest back then." "If only I had told them sooner." Regrets like these quietly sleep in everyone's heart. But they are not proof of failure—they are proof that you cared deeply for someone and lived with sincerity. Perhaps it's precisely because we carry regrets that we're able to become kind.</p>
+      </div>
+      <img class="scene-stickers" src="../images/365/01-clear.webp" alt="Stickers: What do you regret?" style="--fx: 66.8vh; --fy: 24.7vh;">
     </div>
 
-    <nav class="work-pager" aria-label="Other works">
-      <a href="work-18.html">&larr; Previous</a>
-      <a href="../works.html">All works</a>
-      <a href="work-20.html">Next &rarr;</a>
-    </nav>
+    <div class="project-panel project-free project-sans scene" style="--gap: 14.2vh; --top: 0; --fwidth: 147.4vh; --box: #f2e2ca;">
+      <p class="scene-num" style="--fx: 0; --fy: 11.8vh;">02</p>
+      <h3 class="scene-title" style="--fx: 19vh; --fy: 13vh;">Choose a scene<br>you want to do in your life</h3>
+      <div class="scene-box" style="--fx: 19vh; --fy: 26.5vh;">
+        <p>"If only I had been honest back then." "If only I had told them sooner." Regrets like these quietly sleep in everyone's heart. But they are not proof of failure—they are proof that you cared deeply for someone and lived with sincerity. Perhaps it's precisely because we carry regrets that we're able to become kind.</p>
+      </div>
+      <img class="scene-stickers" src="../images/365/02-clear.webp" alt="Stickers: What do you want to do?" style="--fx: 66.8vh; --fy: 24.7vh;">
+    </div>
+
+    <div class="project-panel project-free project-sans scene" style="--gap: 14.2vh; --top: 0; --fwidth: 147.4vh; --box: #f8cac0;">
+      <p class="scene-num" style="--fx: 0; --fy: 11.8vh;">03</p>
+      <h3 class="scene-title" style="--fx: 19vh; --fy: 13vh;">Choose a scene<br>you value in your life</h3>
+      <div class="scene-box" style="--fx: 19vh; --fy: 26.5vh;">
+        <p>Even in the midst of days spent chasing efficiency and results, there are surely things everyone refuses to give up. An ordinary dinner with family. A burst of laughter shared with a friend. A quiet breath taken alone in the morning. The accumulation of these small moments may, in fact, be irreplaceable life itself.</p>
+      </div>
+      <img class="scene-stickers" src="../images/365/03-clear.webp" alt="Stickers: What do you value?" style="--fx: 66.8vh; --fy: 24.7vh;">
+    </div>
+
+    <div class="project-panel project-free project-sans scene" style="--gap: 14.2vh; --top: 0; --fwidth: 147.4vh; --box: #f9f2a0;">
+      <p class="scene-num" style="--fx: 0; --fy: 11.8vh;">04</p>
+      <h3 class="scene-title" style="--fx: 19vh; --fy: 13vh;">Choose a scene<br>you want to leave it behind</h3>
+      <div class="scene-box" style="--fx: 19vh; --fy: 26.5vh;">
+        <p>Things with form are eventually lost, but the warm memories lit in someone's heart remain, transcending time. The kind words you gave someone, the hand you gently reached out, the time you spent together—these will surely go on living quietly within someone, even after this.</p>
+      </div>
+      <img class="scene-stickers" src="../images/365/04-clear.webp" alt="Stickers: What do you want to leave behind?" style="--fx: 66.8vh; --fy: 24.7vh;">
+    </div>
+
+    <!-- closing text -->
+    <div class="project-text project-sans project-365" style="--gap: 13vh; --top: 34.2vh; --w: 51.5vh;">
+      <p>365 days, each one a different shade, layered together to shape who you are. Your regrets, your wishes, the things you value, the memories you wish to leave behind—every piece of it colors the life that is uniquely yours. Thank you for walking this far, and for pausing here in this space. May the next 365 days ahead be gentle, and warm, for you.</p>
+    </div>
+
+    <!-- ===== Printed matter =====
+         --top: from top of screen · --h: image height · --gap: space before · --cap: space above caption -->
+    <figure class="project-panel" style="--gap: 26vh; --top: 15vh; --h: 67vh; --cap: 3vh;">
+      <img src="../images/365/LifePassportInterior.webp" alt="Inside the Life Passport, with stickers and stamps">
+      <figcaption>2 ｜ Life Passport (Interior)</figcaption>
+    </figure>
+
+    <figure class="project-panel" style="--gap: 13vh; --top: 15vh; --h: 67vh; --cap: 3vh;">
+      <img src="../images/365/lifecatalog-1.webp" alt="Life Catalogue, cover">
+      <figcaption>3 ｜ Life Catalog</figcaption>
+    </figure>
+
+    <figure class="project-panel" style="--gap: 6.8vh; --top: 15vh; --h: 67vh;">
+      <img src="../images/365/lifecatalog-2.webp" alt="Life Catalogue, spread: Small steps you can take today">
+    </figure>
+
+    <figure class="project-panel" style="--gap: 6.8vh; --top: 15vh; --h: 67vh;">
+      <img src="../images/365/lifecatalog-3.webp" alt="Life Catalogue, spread: 5 regrets of the dying">
+    </figure>
+
+    <a class="project-arrow project-arrow--next" href="work-20.html" aria-label="Next work" data-work-next><svg viewBox="0 0 50 98" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="1,1 49,49 1,97"/></svg></a>
   </main>
 
-  <footer class="site-footer">
-    <nav class="site-footer__nav" aria-label="Footer">
-      <a href="../profile.html">Profile</a>
-      <a href="../works.html">Works</a>
-      <a href="mailto:ewrcheung@gmail.com">Contact</a>
-      <!-- INSTAGRAM: replace href with your profile URL -->
-      <a href="#" class="site-footer__ig" aria-label="Instagram" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>
-          <circle cx="12" cy="12" r="4.3"/>
-          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/>
-        </svg>
-      </a>
-    </nav>
-    <a href="#top" class="site-footer__top" data-back-to-top>Back to top</a>
-    <p class="site-footer__copy">&copy; <span data-year>2026</span> CTCEWR</p>
-  </footer>
-
   <script src="../js/main.js"></script>
+  <script src="../js/work.js"></script>
 </body>
 </html>

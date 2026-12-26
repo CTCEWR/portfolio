@@ -1,0 +1,78 @@
+/* ==========================================================================
+   LOADING SCREEN — shown on every page until its photos have loaded (js/main.js)
+   Only appears when the page's <head> adds .has-loader, so without JavaScript the page shows normally.
+   ========================================================================== */
+#loading-screen { display: none; }
+.has-loader #loading-screen { display: flex; }
+
+body.loading-active { overflow: hidden; }
+
+#loading-screen {
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  background-color: #ffffff;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  z-index: 9999;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+#loading-screen.loader-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-wrapper {
+  width: 50%;
+  margin-bottom: 20px;
+}
+.loader-wrapper svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: svgScale 4s ease-in-out forwards;
+}
+.loader-wrapper .st0 {
+  fill: transparent;
+  stroke: #dcb61e;
+  stroke-width: 1px;
+  stroke-dasharray: 2500;
+  stroke-dashoffset: 2500;
+  animation: drawAndFill 3s ease-in-out forwards;
+}
+/* sub pages wait less, so the logo draws faster */
+.page-sub .loader-wrapper .st0 { animation-duration: 1.4s; }
+.page-sub .loader-wrapper svg { animation-duration: 2s; }
+
+@keyframes drawAndFill {
+  0%   { stroke-dashoffset: 2500; fill: rgba(220, 182, 30, 0); }
+  70%  { stroke-dashoffset: 0;    fill: rgba(220, 182, 30, 0); }
+  100% { stroke-dashoffset: 0;    fill: rgba(220, 182, 30, 1); }
+}
+@keyframes svgScale {
+  from { transform: scale(0.95); }
+  to   { transform: scale(1.05); }
+}
+
+.loading-text {
+  color: #dcb61e;
+  font-family: "Jacques Francois", serif;
+  font-weight: 400;
+  font-size: 2em;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  animation: textPulse 2s ease-in-out infinite;
+}
+@keyframes textPulse {
+  0%   { opacity: .3; letter-spacing: 2px; }
+  50%  { opacity: 1;  letter-spacing: 5px; }
+  100% { opacity: .3; letter-spacing: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-wrapper svg, .loader-wrapper .st0, .loading-text { animation: none; }
+  .loader-wrapper .st0 { fill: #dcb61e; stroke-dashoffset: 0; }
+}
